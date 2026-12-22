@@ -11,6 +11,8 @@ A Blackjack game written in C++20 with a graphical interface built on **SFML 3**
 ### Features
 
 - Graphical interface with seven screens: menu, statistics, betting, game, insurance, round result and game over.
+- Pixel-art card images and a **dealing animation**: each card slides from the deck to its place, one at a time and in dealing order. Clicks are ignored while cards are being dealt.
+- **Sound effects**: a sound for every card that lands on the table, chips when you bet, and a short tune when you win or lose (played once the last card has arrived).
 - Betting with **+$10**, **+$50** and **+$100** chips, an **ALL IN** button and a **CLEAR** button. You start with **$1000**.
 - Player actions: **HIT**, **STAND** and **DOUBLE**.
 - **Natural blackjack pays 3:2**.
@@ -48,7 +50,7 @@ A Blackjack game written in C++20 with a graphical interface built on **SFML 3**
 - Tested on **Windows 11** with MinGW-w64 (see [Known limitations](#known-limitations)).
 - A C++20 compiler (MinGW-w64 or MSVC).
 - CMake 3.23 or newer.
-- SFML 3 (the Graphics, Window and System modules). The easiest way to get it is [vcpkg](https://github.com/microsoft/vcpkg).
+- SFML 3 (the Graphics, Window, System and Audio modules). The easiest way to get it is [vcpkg](https://github.com/microsoft/vcpkg).
 
 ### Building
 
@@ -104,7 +106,8 @@ Blackjack/
 ├── main_gui.cpp       # Graphical version
 ├── assets/            # Copied next to the executable when building
 │   ├── cards/         # Card images (Kenney, CC0) and their license
-│   └── fonts/         # DejaVu Sans and its license
+│   ├── fonts/         # DejaVu Sans and its license
+│   └── sounds/        # Sound effects (Kenney, CC0) and their licenses
 ├── tests/
 │   └── test_game.cpp  # Automated tests of the game logic
 ├── include/           # Headers
@@ -123,20 +126,23 @@ The game logic (`Game`) does no input or output on its own; the console version 
 ### Credits
 
 - Cards: *Playing Cards Pack* by [Kenney](https://www.kenney.nl), released under [CC0](http://creativecommons.org/publicdomain/zero/1.0/). See [`assets/cards/License.txt`](assets/cards/License.txt).
+- Card and chip sounds: [*Casino Audio*](https://kenney.nl/assets/casino-audio) by Kenney, released under CC0. See [`assets/sounds/License.txt`](assets/sounds/License.txt).
+- Win and lose tunes: [*Music Jingles*](https://kenney.nl/assets/music-jingles) by Kenney, released under CC0. See [`assets/sounds/License2.txt`](assets/sounds/License2.txt).
 - Font: [DejaVu Sans](https://github.com/dejavu-fonts/dejavu-fonts), distributed under its own license (Bitstream Vera and Arev). The full text is in [`assets/fonts/LICENSE`](assets/fonts/LICENSE).
 
 ### Versions
 
 | Version | Contents |
 |---|---|
-| **V2.1** | Phase 1: insurance, statistics screen, MENU button during the game, ALL IN bet, portable font (DejaVu Sans in `assets/`), automated tests, and a fix for doubling down without enough money |
+| **V2.2** | Phase 2: pixel-art card images, dealing animation and sound effects |
+| V2.1 | Phase 1: insurance, statistics screen, MENU button during the game, ALL IN bet, portable font (DejaVu Sans in `assets/`), automated tests, and a fix for doubling down without enough money |
 | V2.0 | Complete graphical version: game over, dealer peek, 3:2 payout, result colors and a fixed result screen layout |
 | V1.1 | First graphical game screen (work in progress) |
 | V1.0 | Console version |
 
 ### Roadmap
 
-Phase 1 (gameplay improvements) is done and released as V2.1. Next: phase 2 (card sprites, dealing animation and sounds), phase 3 (saving progress and an options screen) and phase 4 (Linux build, cleanup and release V3.0). Split will come after that.
+Phase 1 (gameplay improvements) was released as V2.1 and phase 2 (cards, animation and sound) as V2.2. Next: phase 3 (saving progress and an options screen) and phase 4 (Linux build, cleanup and release V3.0). Split will come after that.
 
 ---
 
@@ -147,6 +153,8 @@ Un juego de Blackjack escrito en C++20 con interfaz gráfica hecha con **SFML 3*
 ### Características
 
 - Interfaz gráfica con siete pantallas: menú, estadísticas, apuesta, partida, seguro, resultado de la ronda y fin de partida.
+- Cartas en pixel art y **animación de reparto**: cada carta se desliza desde el mazo hasta su sitio, de una en una y en el orden de reparto. Mientras se reparte, los clicks no hacen nada.
+- **Efectos de sonido**: un sonido por cada carta que llega a la mesa, fichas al apostar y una melodía corta al ganar o al perder (suena cuando ya ha llegado la última carta).
 - Apuestas con fichas de **+$10**, **+$50** y **+$100**, un botón **ALL IN** y un botón **CLEAR** para borrarla. Empiezas con **1000 $**.
 - Acciones del jugador: **HIT** (pedir carta), **STAND** (plantarse) y **DOUBLE** (doblar).
 - **El blackjack natural paga 3:2**.
@@ -184,7 +192,7 @@ Un juego de Blackjack escrito en C++20 con interfaz gráfica hecha con **SFML 3*
 - Probado en **Windows 11** con MinGW-w64 (mira [Limitaciones conocidas](#limitaciones-conocidas)).
 - Un compilador de C++20 (MinGW-w64 o MSVC).
 - CMake 3.23 o superior.
-- SFML 3 (los módulos Graphics, Window y System). La forma más fácil de instalarlo es con [vcpkg](https://github.com/microsoft/vcpkg).
+- SFML 3 (los módulos Graphics, Window, System y Audio). La forma más fácil de instalarlo es con [vcpkg](https://github.com/microsoft/vcpkg).
 
 ### Compilar
 
@@ -240,7 +248,8 @@ Blackjack/
 ├── main_gui.cpp       # Versión gráfica
 ├── assets/            # Se copia junto al ejecutable al compilar
 │   ├── cards/         # Imágenes de las cartas (Kenney, CC0) y su licencia
-│   └── fonts/         # DejaVu Sans y su licencia
+│   ├── fonts/         # DejaVu Sans y su licencia
+│   └── sounds/        # Efectos de sonido (Kenney, CC0) y sus licencias
 ├── tests/
 │   └── test_game.cpp  # Tests automáticos de la lógica del juego
 ├── include/           # Cabeceras
@@ -259,17 +268,20 @@ La lógica del juego (`Game`) no lee ni escribe nada por su cuenta: la versión 
 ### Créditos
 
 - Cartas: *Playing Cards Pack* de [Kenney](https://www.kenney.nl), publicado con licencia [CC0](http://creativecommons.org/publicdomain/zero/1.0/). Mira [`assets/cards/License.txt`](assets/cards/License.txt).
+- Sonidos de cartas y fichas: [*Casino Audio*](https://kenney.nl/assets/casino-audio) de Kenney, con licencia CC0. Mira [`assets/sounds/License.txt`](assets/sounds/License.txt).
+- Melodías de ganar y perder: [*Music Jingles*](https://kenney.nl/assets/music-jingles) de Kenney, con licencia CC0. Mira [`assets/sounds/License2.txt`](assets/sounds/License2.txt).
 - Fuente: [DejaVu Sans](https://github.com/dejavu-fonts/dejavu-fonts), distribuida con su propia licencia (Bitstream Vera y Arev). El texto completo está en [`assets/fonts/LICENSE`](assets/fonts/LICENSE).
 
 ### Versiones
 
 | Versión | Contenido |
 |---|---|
-| **V2.1** | Fase 1: seguro, pantalla de estadísticas, botón MENU durante la partida, apuesta ALL IN, fuente portátil (DejaVu Sans en `assets/`), tests automáticos y arreglo de doblar sin dinero suficiente |
+| **V2.2** | Fase 2: cartas en pixel art, animación de reparto y efectos de sonido |
+| V2.1 | Fase 1: seguro, pantalla de estadísticas, botón MENU durante la partida, apuesta ALL IN, fuente portátil (DejaVu Sans en `assets/`), tests automáticos y arreglo de doblar sin dinero suficiente |
 | V2.0 | Versión gráfica completa: Game Over, dealer peek, pago 3:2, colores del resultado y pantalla de resultado corregida |
 | V1.1 | Primera pantalla de juego gráfica (en desarrollo) |
 | V1.0 | Versión de consola |
 
 ### Próximos pasos
 
-La fase 1 (mejoras de juego) está terminada y publicada como V2.1. Lo siguiente: fase 2 (sprites de cartas, animación de reparto y sonidos), fase 3 (guardar la partida y pantalla de opciones) y fase 4 (compilar en Linux, limpieza y release V3.0). El split vendrá después.
+La fase 1 (mejoras de juego) se publicó como V2.1 y la fase 2 (cartas, animación y sonido) como V2.2. Lo siguiente: fase 3 (guardar la partida y pantalla de opciones) y fase 4 (compilar en Linux, limpieza y release V3.0). El split vendrá después.
