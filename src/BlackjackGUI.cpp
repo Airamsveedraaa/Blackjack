@@ -10,7 +10,11 @@ BlackjackGUI::BlackjackGUI()
 :window(sf::VideoMode({1280,720}),"Blackjack"),
 currentState(GUIState::MENU),
 currentBet(0),
-resultMessage("")
+resultMessage(""),
+cardSound(cardBuffer),
+chipSound(chipBuffer),
+winSound(winBuffer),
+loseSound(loseBuffer)
 {
     window.setFramerateLimit(60);
     if (!font.openFromFile("assets/fonts/DejaVuSans.ttf")) {
@@ -37,7 +41,21 @@ resultMessage("")
 
     }
 
+    if (!cardBuffer.loadFromFile("assets/sounds/card-place.ogg")) {
+        std::cerr << "Error: No se pudo cargar el sonido de la carta" << std::endl;
+        throw std::runtime_error("No se pudo cargar el sonido");}
 
+    if (!chipBuffer.loadFromFile("assets/sounds/chip.ogg")) {
+        std::cerr << "Error: No se pudo cargar el sonido de las fichas" << std::endl;
+        throw std::runtime_error("No se pudo cargar el sonido");}
+
+    if (!winBuffer.loadFromFile("assets/sounds/win.ogg")) {
+            std::cerr << "Error: No se pudo cargar el sonido de victoria" << std::endl;
+            throw std::runtime_error("No se pudo cargar el sonido");}
+
+    if (!loseBuffer.loadFromFile("assets/sounds/lose.ogg")) {
+                std::cerr << "Error: No se pudo cargar el sonido de derrota" << std::endl;
+                throw std::runtime_error("No se pudo cargar el sonido");}
 
 
     //crear el game
@@ -200,11 +218,30 @@ void BlackjackGUI::update() {
             }
             else
                 shownDealerCards++;
+            cardSound.play();
             dealProgress = 0.f;
         }
 
     }
 
+    if (resultSoundPending && !isDealing()) {
+        switch (lastOutcome) {
+            case RoundResult::Outcome::PLAYER_WIN:
+            case RoundResult::Outcome::PLAYER_BLACKJACK:
+            case RoundResult::Outcome::DEALER_BUST:
+                winSound.play();
+                break;
+            case RoundResult::Outcome::DEALER_BLACKJACK:
+            case RoundResult::Outcome::PLAYER_BUST:
+            case RoundResult::Outcome::DEALER_WIN:
+                loseSound.play();
+                break;
+            case RoundResult::Outcome::TIE:
+            case RoundResult::Outcome::BOTH_BLACKJACK:
+                break;
+        }
+        resultSoundPending = false;
+    }
 }
 
 bool BlackjackGUI::isDealing() const {
@@ -710,6 +747,7 @@ void BlackjackGUI::handleClick() {
             if (mouseOver(bet10Button)) {
                 if (currentBet + 10 <= game->getPlayerMoney()) {
                     currentBet += 10;
+                    chipSound.play();
                     std::cout << "Apuesta: $" << currentBet << std::endl;
                 }
             }
@@ -722,6 +760,7 @@ void BlackjackGUI::handleClick() {
             if (mouseOver(bet50Button)) {
                 if (currentBet + 50 <= game->getPlayerMoney()) {
                     currentBet += 50;
+                    chipSound.play();
                     std::cout << "Apuesta: $" << currentBet << std::endl;
                 }
             }
@@ -730,12 +769,14 @@ void BlackjackGUI::handleClick() {
             if (mouseOver(bet100Button)) {
                 if (currentBet + 100 <= game->getPlayerMoney()) {
                     currentBet += 100;
+                    chipSound.play();
                     std::cout << "Apuesta: $" << currentBet << std::endl;
                 }
             }
 
             if (mouseOver(AllInButton)) {
                 currentBet = game->getPlayerMoney();
+                chipSound.play();
                 std::cout << "Apuesta: $" << currentBet << std::endl;
             }
 
@@ -773,6 +814,7 @@ void BlackjackGUI::handleClick() {
                     RoundResult roundResult = game->finishRound();
                     resultMessage = buildResultMessage(roundResult,false);
                     lastOutcome=roundResult.outcome;
+                    resultSoundPending = true;
                     currentState = GUIState::RESULT;
                 }
                 else if (result == PlayerActionResult::BLACKJACK) {
@@ -789,6 +831,7 @@ void BlackjackGUI::handleClick() {
                 game->playDealerTurn();
 
                 // Determinar ganador
+                resultSoundPending = true;
                 RoundResult roundResult = game->finishRound();
 
                 // Mensaje según resultado
@@ -813,7 +856,7 @@ void BlackjackGUI::handleClick() {
                         lastOutcome = roundResult.outcome;
                         resultMessage = buildResultMessage(roundResult,true);
 
-
+                    resultSoundPending = true;
                     currentState = GUIState::RESULT;
                 }
             }
@@ -873,6 +916,7 @@ void BlackjackGUI::continueAfterDeal() {
         // Mensaje según resultado
         lastOutcome = roundResult.outcome;
         resultMessage = buildResultMessage(roundResult,false);
+        resultSoundPending = true;
         currentState = GUIState::RESULT;
     }
     else{

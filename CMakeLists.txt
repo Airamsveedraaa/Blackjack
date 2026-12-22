@@ -4,7 +4,7 @@ project(Blackjack)
 set(CMAKE_CXX_STANDARD 20)
 
 # Buscar SFML 3.0
-find_package(SFML 3 COMPONENTS Graphics Window System REQUIRED)
+find_package(SFML 3 COMPONENTS Graphics Window System  Audio REQUIRED)
 
 include_directories(include)
 
@@ -43,7 +43,7 @@ add_custom_command(
 )
 
 # Linkear SFML 3 al ejecutable GUI
-target_link_libraries(Blackjack_GUI SFML::Graphics SFML::Window SFML::System)
+target_link_libraries(Blackjack_GUI SFML::Graphics SFML::Window SFML::System SFML::Audio)
 
 # Tests de la logica del juego (sin SFML)
 add_executable(Blackjack_Tests

@@ -2,6 +2,7 @@
 #define BLACKJACK_BLACKJACKGUI_H
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "Game.h"
 #include <vector>
 #include <string>
@@ -49,6 +50,7 @@ private:
     // Reloj para animación carta
      sf::Clock clock;
      bool dealingToPlayer = true;
+    bool resultSoundPending = false;
      size_t shownPlayerCards = 0;
      size_t shownDealerCards = 0;
      float dealProgress = 0.f;
@@ -62,6 +64,14 @@ private:
 
     std::array<std::array<sf::Texture,13>,4> cardTextures;
     sf::Texture cardBackTexture;
+    sf::SoundBuffer cardBuffer;
+    sf::SoundBuffer chipBuffer;
+    sf::SoundBuffer winBuffer;
+    sf::SoundBuffer loseBuffer;
+    sf::Sound cardSound;
+    sf::Sound chipSound;
+    sf::Sound winSound;
+    sf::Sound loseSound;
     static constexpr int CARD_RECT_X = 11;
     static constexpr const int CARD_RECT_Y = 2;
     static constexpr const int CARD_RECT_W = 42;
